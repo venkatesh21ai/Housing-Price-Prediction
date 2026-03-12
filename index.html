@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanEstate AI | Housing Price Prediction</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Semester Project • Machine Learning • Real Estate Analytics</p>
+        <h1>UrbanEstate AI</h1>
+        <p class="hero-text">
+          A complete housing price prediction project with a synthetic dataset, a regression model,
+          market analytics, and an interactive professional dashboard.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#predictor">Launch Estimator</a>
+          <a class="btn btn-secondary" href="data/housing_dataset.csv" download>Download Dataset</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="metric-card accent">
+          <span class="metric-label">Model</span>
+          <strong id="hero-model">Training...</strong>
+          <span class="metric-foot">Ridge Regression with standardized features</span>
+        </div>
+        <div class="hero-grid">
+          <div class="metric-card">
+            <span class="metric-label">Records</span>
+            <strong id="hero-records">0</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">R² Score</span>
+            <strong id="hero-r2">0.00</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">MAE</span>
+            <strong id="hero-mae">$0</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Average Price</span>
+            <strong id="hero-avg">$0</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel roadmap-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Executive Dashboard</p>
+            <h2>Project Workflow & Housing Intelligence</h2>
+          </div>
+          <span class="panel-chip">Infographic view</span>
+        </div>
+        <div class="roadmap-board">
+          <div class="grid-backdrop"></div>
+          <svg class="growth-line" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="20,280 130,190 240,210 360,120 480,145 610,70 740,95 860,25 960,10"></polyline>
+          </svg>
+          <div class="road-step step-1">Evaluate<br>dataset</div>
+          <div class="road-step step-2">Build and train<br>the model</div>
+          <div class="road-step step-3">Validate market<br>signals</div>
+          <div class="road-step step-4">Launch the<br>dashboard</div>
+
+          <div class="house house-1">
+            <span class="roof"></span>
+            <span class="body"></span>
+            <span class="door"></span>
+          </div>
+          <div class="house house-2">
+            <span class="roof"></span>
+            <span class="body"></span>
+            <span class="door"></span>
+          </div>
+          <div class="house house-3">
+            <span class="roof"></span>
+            <span class="body"></span>
+            <span class="door"></span>
+          </div>
+          <div class="house house-4 large">
+            <span class="roof"></span>
+            <span class="body"></span>
+            <span class="chimney"></span>
+            <span class="door"></span>
+          </div>
+        </div>
+        <div class="roadmap-legend">
+          <div class="legend-item">
+            <strong>Data Layer</strong>
+            <p>Synthetic market records with location, structural, and socio-economic features.</p>
+          </div>
+          <div class="legend-item">
+            <strong>Model Layer</strong>
+            <p>Ridge regression pipeline with normalization, train-test split, and evaluation.</p>
+          </div>
+          <div class="legend-item">
+            <strong>Decision Layer</strong>
+            <p>Prediction output, affordability, investment grade, and comparable-property insights.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel" id="predictor">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Interactive Estimator</p>
+              <h2>Predict a Property Price</h2>
+            </div>
+            <span class="panel-chip">Live inference</span>
+          </div>
+          <form id="prediction-form" class="form-grid">
+            <label>
+              Area (sq ft)
+              <input type="number" id="area" min="500" max="6000" step="10" value="1850">
+            </label>
+            <label>
+              Bedrooms
+              <input type="number" id="bedrooms" min="1" max="7" step="1" value="3">
+            </label>
+            <label>
+              Bathrooms
+              <input type="number" id="bathrooms" min="1" max="6" step="0.5" value="2.5">
+            </label>
+            <label>
+              Property Age
+              <input type="number" id="age" min="0" max="60" step="1" value="12">
+            </label>
+            <label>
+              Distance to Metro (km)
+              <input type="number" id="distanceToMetro" min="0.2" max="30" step="0.1" value="4.2">
+            </label>
+            <label>
+              School Rating
+              <input type="number" id="schoolRating" min="1" max="10" step="0.1" value="8.2">
+            </label>
+            <label>
+              Crime Index
+              <input type="number" id="crimeIndex" min="1" max="10" step="0.1" value="2.8">
+            </label>
+            <label>
+              Lot Size (sq ft)
+              <input type="number" id="lotSize" min="800" max="12000" step="50" value="3400">
+            </label>
+            <label>
+              Garage Spaces
+              <input type="number" id="garageSpaces" min="0" max="4" step="1" value="2">
+            </label>
+            <label>
+              Local Income ($)
+              <input type="number" id="localIncome" min="35000" max="180000" step="1000" value="98000">
+            </label>
+            <label>
+              Energy Score
+              <input type="number" id="energyScore" min="1" max="10" step="0.1" value="7.4">
+            </label>
+            <label>
+              Neighborhood
+              <select id="neighborhood"></select>
+            </label>
+            <label>
+              Property Type
+              <select id="propertyType"></select>
+            </label>
+            <button class="btn btn-primary form-submit" type="submit">Estimate Price</button>
+          </form>
+
+          <div class="prediction-output">
+            <div>
+              <p class="result-label">Estimated Market Price</p>
+              <h3 id="predicted-price">$0</h3>
+              <p id="price-band" class="muted">Confidence interval pending</p>
+            </div>
+            <div class="result-pills">
+              <span id="market-position" class="pill">Market position: --</span>
+              <span id="best-neighborhood" class="pill">Neighborhood trend: --</span>
+            </div>
+          </div>
+
+          <div class="insight-grid">
+            <div class="insight-card">
+              <span class="insight-label">Affordability</span>
+              <strong id="affordability-score">--</strong>
+              <p id="affordability-note">Waiting for estimate</p>
+            </div>
+            <div class="insight-card">
+              <span class="insight-label">Investment Grade</span>
+              <strong id="investment-grade">--</strong>
+              <p id="investment-note">Waiting for estimate</p>
+            </div>
+            <div class="insight-card">
+              <span class="insight-label">Risk Outlook</span>
+              <strong id="risk-outlook">--</strong>
+              <p id="risk-note">Waiting for estimate</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel analytics-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Project Summary</p>
+              <h2>Model Performance</h2>
+            </div>
+            <span class="panel-chip">Train/Test split</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span>RMSE</span>
+              <strong id="rmse">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Median Price</span>
+              <strong id="median-price">$0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Premium Zone</span>
+              <strong id="premium-zone">--</strong>
+            </div>
+            <div class="stat-box">
+              <span>Budget Zone</span>
+              <strong id="budget-zone">--</strong>
+            </div>
+          </div>
+          <canvas id="feature-chart" height="220"></canvas>
+        </article>
+      </section>
+
+      <section class="panel forecast-panel">
+        <div class="forecast-header">
+          <div>
+            <p class="forecast-tag">Forecasting Dashboard</p>
+            <h2 id="forecast-year-title">Home Price Forecasts</h2>
+            <p class="forecast-subtitle">Percent appreciation benchmark as of August 27, 2024</p>
+          </div>
+          <span class="forecast-badge">Market outlook benchmark</span>
+        </div>
+        <div class="forecast-stats-grid">
+          <div class="forecast-stat-card">
+            <span>Consensus Forecast</span>
+            <strong id="forecast-consensus">0.0%</strong>
+            <p>Average benchmark from major housing market outlooks.</p>
+          </div>
+          <div class="forecast-stat-card">
+            <span>Validation R²</span>
+            <strong id="forecast-r2">0.000</strong>
+            <p>Model fit quality on the held-out test sample.</p>
+          </div>
+          <div class="forecast-stat-card">
+            <span>Test Sample Size</span>
+            <strong id="forecast-sample">0</strong>
+            <p>Number of properties used for validation and comparison.</p>
+          </div>
+        </div>
+        <div class="forecast-chart">
+          <div class="forecast-bar average" style="--value: 2.6;">
+            <span class="forecast-value">2.6</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Average of All 10</span>
+          </div>
+          <div class="forecast-bar" style="--value: 4.4;">
+            <span class="forecast-value">4.4</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Goldman Sachs</span>
+          </div>
+          <div class="forecast-bar" style="--value: 4.3;">
+            <span class="forecast-value">4.3</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Wells Fargo</span>
+          </div>
+          <div class="forecast-bar" style="--value: 3.2;">
+            <span class="forecast-value">3.2</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">HPES</span>
+          </div>
+          <div class="forecast-bar" style="--value: 3.0;">
+            <span class="forecast-value">3.0</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Fannie Mae</span>
+          </div>
+          <div class="forecast-bar" style="--value: 3.0;">
+            <span class="forecast-value">3.0</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Morgan Stanley</span>
+          </div>
+          <div class="forecast-bar" style="--value: 2.9;">
+            <span class="forecast-value">2.9</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">MBA</span>
+          </div>
+          <div class="forecast-bar" style="--value: 2.3;">
+            <span class="forecast-value">2.3</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Zelman &amp; Associates</span>
+          </div>
+          <div class="forecast-bar" style="--value: 1.9;">
+            <span class="forecast-value">1.9</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">NAR</span>
+          </div>
+          <div class="forecast-bar" style="--value: 0.6;">
+            <span class="forecast-value">0.6</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Freddie Mac</span>
+          </div>
+          <div class="forecast-bar" style="--value: 0.3;">
+            <span class="forecast-value">0.3</span>
+            <div class="bar-fill"></div>
+            <span class="forecast-label">Moody's Analytics</span>
+          </div>
+        </div>`r`n      </section>
+
+      <section class="section-grid section-stack">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Validation Insight</p>
+              <h2>Actual vs Predicted</h2>
+            </div>
+            <span class="panel-chip">Test set</span>
+          </div>
+          <canvas id="scatter-chart" height="280"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Market Segments</p>
+              <h2>Average Price by Neighborhood</h2>
+            </div>
+            <span class="panel-chip">Location comparison</span>
+          </div>
+          <canvas id="neighborhood-chart" height="280"></canvas>
+        </article>
+      </section>
+
+      <section class="section-grid section-stack">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Decision Support</p>
+              <h2>Feature Contribution Snapshot</h2>
+            </div>
+            <span class="panel-chip">Selected property</span>
+          </div>
+          <div id="contribution-list" class="contribution-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Comparable Listings</p>
+              <h2>Nearest Matches</h2>
+            </div>
+            <span class="panel-chip">Top 5 records</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Neighborhood</th>
+                  <th>Type</th>
+                  <th>Area</th>
+                  <th>Beds</th>
+                  <th>Baths</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody id="comparables-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid section-stack">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Dataset Preview</p>
+              <h2>Sample Records</h2>
+            </div>
+            <span class="panel-chip">Synthetic market data</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Neighborhood</th>
+                  <th>Area</th>
+                  <th>School</th>
+                  <th>Income</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody id="dataset-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-tag">Academic Documentation</p>
+              <h2>Methodology Snapshot</h2>
+            </div>
+            <a class="panel-chip link-chip" href="docs/project-report.md">Open project report</a>
+          </div>
+          <div class="method-grid">
+            <div>
+              <h3>Problem</h3>
+              <p>Estimate residential property prices from structural, neighborhood, and socio-economic features.</p>
+            </div>
+            <div>
+              <h3>Data</h3>
+              <p>A realistic synthetic dataset of 1,200 properties generated with controlled market behavior and noise.</p>
+            </div>
+            <div>
+              <h3>Model</h3>
+              <p>Ridge regression with z-score normalization, closed-form training, and held-out evaluation.</p>
+            </div>
+            <div>
+              <h3>Output</h3>
+              <p>Live price prediction, feature impact analysis, validation plots, and comparable-property retrieval.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
